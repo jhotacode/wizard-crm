@@ -449,7 +449,7 @@ function PasoUrl({ datos, set }) {
             onChange={e => set('subdominio', e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))}
           />
           <span className="px-4 py-3 text-xs text-gris-500 bg-gris-50 border-l border-gris-200 whitespace-nowrap font-medium">
-            .tudominio.com
+            .tucrm.site
           </span>
         </div>
         {error && (
@@ -471,7 +471,7 @@ function PasoUrl({ datos, set }) {
           </svg>
           <div>
             <p className="text-[11px] text-violet-500 font-semibold mb-0.5">Tu URL quedará así</p>
-            <p className="text-[13px] font-bold text-violet-900 font-mono">https://{datos.subdominio}.tudominio.com</p>
+            <p className="text-[13px] font-bold text-violet-900 font-mono">https://{datos.subdominio}.tucrm.site</p>
           </div>
         </div>
       )}
@@ -563,7 +563,7 @@ function Exito({ datos, password }) {
             {[
               ['Negocio',        datos.razonSocial],
               ['Administrador',  datos.nombreAdmin],
-              ['URL',            datos.subdominio ? `${datos.subdominio}.tudominio.com` : null],
+              ['URL',            datos.subdominio ? `${datos.subdominio}.tucrm.site` : null],
               ['País',           PAISES.find(p => p.code === datos.pais)?.label],
             ].filter(([, v]) => v).map(([k, v]) => (
               <div key={k} className="flex items-center justify-between gap-4">
