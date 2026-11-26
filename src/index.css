@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --principal-50: 245 243 255;
+  --principal-100: 237 233 254;
+  --principal-200: 221 214 254;
+  --principal-300: 196 181 253;
+  --principal-400: 167 139 250;
+  --principal-500: 139 92 246;
+  --principal-600: 124 58 237;
+  --principal-700: 109 40 217;
+  --principal-800: 91 33 182;
+  --principal-900: 76 29 149;
+  --principal-950: 46 16 101;
+  --superficie: 255 255 255;
+  --tinta: 0 0 0;
+  --neutral-50: 241 242 243;
+  --neutral-100: 234 235 236;
+  --neutral-200: 214 215 216;
+  --neutral-300: 185 186 187;
+  --neutral-400: 98 99 100;
+  --neutral-500: 93 94 95;
+  --neutral-600: 83 84 85;
+  --neutral-700: 64 65 66;
+  --neutral-800: 43 43 45;
+  --neutral-900: 28 29 30;
+  --neutral-950: 16 17 18;
+  --superficie-2: 250 250 251;
+  --exito: 22 163 74;
+  --aviso: 217 119 6;
+  --error: 220 38 38;
+  --info: 37 99 235;
+}
+
+@layer base {
+  body {
+    @apply bg-gris-50 text-gris-900 font-sans antialiased text-base;
+    font-feature-settings: "ss01", "cv11";
+  }
+  * { @apply box-border; }
+  ::selection { background: rgb(var(--principal-100)); color: rgb(var(--tinta)); }
+  :focus-visible {
+    outline: 2px solid rgb(var(--principal-500));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@keyframes slideUp { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+.animate-slide-up { animation: slideUp .24s cubic-bezier(.2,.7,.2,1) both; }
+
+@keyframes spin { to { transform: rotate(360deg) } }
+.animate-spin { animation: spin .7s linear infinite; }
+
+.sidebar-bg {
+  background-color: #0b0b14;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
