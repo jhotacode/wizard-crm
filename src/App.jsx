@@ -90,11 +90,15 @@ export default function App() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          nombreAdmin: datos.nombreAdmin,
-          email: datos.email,
-          razonSocial: datos.razonSocial,
+          nombreAdmin:    datos.nombreAdmin,
+          email:          datos.email,
+          razonSocial:    datos.razonSocial,
           colorPrincipal: datos.colorPrincipal,
-          subdominio: datos.subdominio,
+          subdominio:     datos.subdominio,
+          pais:           datos.pais,
+          moneda:         datos.moneda,
+          zonaHoraria:    datos.zonaHoraria,
+          idioma:         datos.idioma,
         }),
       })
       const json = await res.json()
