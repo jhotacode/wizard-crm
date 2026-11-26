@@ -1,16 +1,35 @@
-# React + Vite
+# Wizard de Registro — CRM Pro
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Formulario de registro de nuevos clientes para la plataforma CRM Pro. Guía al usuario en cuatro pasos para configurar su instancia del CRM y la entrega al finalizar las credenciales de acceso iniciales.
 
-Currently, two official plugins are available:
+## Qué hace
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. **Tipo de negocio** — el usuario selecciona su sector (consultorio, comercio, restaurante, etc.)
+2. **Tu empresa** — nombre del negocio, país, moneda, teléfono, color principal y logo
+3. **Datos de acceso** — nombre del administrador, correo, zona horaria e idioma
+4. **Tu URL** — subdominio único para la instancia (`subdominio.tudominio.com`)
 
-## React Compiler
+Al completar los cuatro pasos, el wizard llama a `/api/setup` en el backend, que crea la base de datos y el contenedor Docker de la instancia. La pantalla final muestra las credenciales de acceso con botón para copiar la contraseña temporal.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the Oxlint configuration
+- React 18 + Vite
+- Tailwind CSS v3
+- Fuente: Manrope
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Correr en local
+
+```bash
+npm install
+npm run dev
+```
+
+El servidor de desarrollo queda en `http://localhost:5173`. El flujo completo requiere el backend de `omnisol/` corriendo en el mismo origen.
+
+## Build para producción
+
+```bash
+npm run build
+```
+
+Los archivos estáticos quedan en `dist/` listos para servirse junto al backend.
